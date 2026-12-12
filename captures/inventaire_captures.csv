@@ -1,0 +1,65 @@
+﻿numero;fichier;heure_capture;description
+1;01_environnement.png;14:11:11;Python 3.11.9, DVC 3.63.0 et dossier de captures.
+2;02_initialisation_dvc.png;14:12:45;Initialisation du dépôt DVC.
+3;03_dataset_dvc.png;14:13:22;Versionnement du dataset brut et empreinte MD5.
+4;04_configuration_pipeline.png;14:27:33;Scripts d’entraînement, paramètres et pipeline à trois stages.
+5;05_execution_pipeline.png;14:28:15;Exécution initiale : préparation, entraînement, évaluation.
+6;06_dag_initial.png;14:28:53;Graphe de dépendances du pipeline initial.
+7;07_metriques_initiales.png;14:29:03;Métriques initiales et état DVC à jour.
+8;08_artefacts_pipeline.png;14:30:18;Modèle Random Forest et quatre fichiers de métriques JSON.
+9;09_interface_backblaze.png;14:39:13;Interface de gestion des buckets B2.
+10;10_bucket_prive.png;14:40:27;Bucket privé créé ; endpoint US East et chiffrement activé.
+11;11_cycle_de_vie.png;14:41:52;Sélection de la conservation de la dernière version.
+12;12_cle_restreinte.png;14:50:33;Formulaire de clé limitée au bucket et au préfixe DVC, avant création.
+13;13_remote_dvc.png;14:54:18;Configuration du remote S3 sans identifiants.
+14;14_saisie_keyid_masquee.png;14:55:23;Saisie masquée du keyID.
+15;15_erreur_identifiant_manquant.png;14:58:16;Échec initial : variable AWS_SECRET_ACCESS_KEY absente.
+16;16_erreur_signature.png;15:02:43;Échec de validation de la signature S3.
+17;17_push_b2.png;15:07:25;Trois objets envoyés et synchronisation du cache B2.
+18;18_objets_b2.png;15:14:13;Objets distants organisés sous files/md5.
+19;19_restauration_dvc.png;15:15:10;Suppression puis restauration du dataset prétraité.
+20;20_commit_b2.png;15:15:43;Commit 67d6b5b de la configuration distante.
+21;21_configuration_docker.png;15:16:43;Dockerfile et exclusions du contexte Docker.
+22;22_erreur_moteur_docker.png;15:17:26;Moteur Docker non disponible.
+23;23_erreur_chemin_docker.png;15:21:18;Échec de lancement depuis le chemin d’installation par défaut.
+24;24_diagnostic_docker_wsl.png;15:22:44;Localisation réelle du CLI et état arrêté de WSL2.
+25;25_build_docker.png;15:36:45;Construction réussie de l’image Docker initiale.
+26;26_image_docker.png;15:36:56;Image locale : taille disque et taille de contenu.
+27;27_execution_docker.png;15:42:23;Récupération de trois artefacts et pipeline à jour dans Docker.
+28;28_commit_docker.png;15:43:06;Commit 0e8ba70 de la conteneurisation.
+29;29_deploy_absent.png;15:44:44;Pipeline encore limité à trois stages avant ajout du déploiement.
+30;30_diagnostic_deploy.png;15:46:00;Absence du fichier best_metrics et DAG sans deploy.
+31;31_configuration_deploy.png;15:49:40;Stage deploy reconnu ; sorties persistantes et graphe complet.
+32;32_premier_deploiement.png;15:50:54;Première promotion à 0,9867 et mise à jour du modèle.
+33;33_modele_production.png;15:51:49;Modèle de production et métrique de référence générés.
+34;34_hyperparametre_depth2.png;15:52:45;Empreinte SHA256 de référence et modification de max_depth à 2.
+35;35_rejet_modele_faible.png;15:53:49;Candidat à 0,9600 rejeté ; référence 0,9867 conservée.
+36;36_integrite_sha256.png;15:54:55;Empreintes SHA256 identiques avant et après le test.
+37;37_retour_depth5.png;15:55:32;Retour à max_depth 5 et pipeline à jour.
+38;38_commit_deploiement.png;15:56:37;Commit 5d1fb4a, quatre artefacts suivis et remote synchronisé.
+39;39_historique_git.png;15:57:03;Historique des quatre commits locaux à cette étape.
+40;40_rapport_cml_local.png;15:59:09;Rapport Markdown local : accuracy, importances et métriques par classe.
+41;41_commit_cml.png;16:00:00;Commit 28cb977 du générateur CML.
+42;42_workflow_absent.png;16:01:25;Vérification initiale : fichier de workflow encore absent.
+43;43_docker_final_workflow.png;16:06:02;Validation YAML, reconstruction Docker et restauration des quatre artefacts.
+44;44_chargement_modele_local.png;16:07:31;Chargement du modèle de profondeur 5 dans l’image locale.
+45;45_securite_env_docker.png;16:07:50;Absence des deux variables de clés dans l’environnement du conteneur.
+46;46_secrets_github.png;16:12:43;Trois secrets GitHub créés ; valeurs non visibles.
+47;47_remote_github.png;16:13:52;Association du dépôt local au dépôt GitHub.
+48;48_fichiers_versionnes.png;16:14:07;Liste des fichiers suivis par Git avant publication.
+49;49_echec_ci_pull.png;16:16:35;Premier échec CI sur dvc pull, trois fichiers non téléchargés.
+50;50_gestion_secrets.png;16:19:29;Interface de mise à jour des secrets GitHub.
+51;51_longueur_keyid.png;16:41:40;Contrôle masqué de la longueur du keyID : 25 caractères.
+52;52_longueur_applicationkey.png;16:42:36;Contrôle masqué des longueurs : 25 et 31 caractères.
+53;53_ci_initiale_reussie.png;16:50:25;Première exécution main réussie, deux jobs validés.
+54;54_git_pull_divergence.png;16:51:53;Récupération du commit CI et différences DVC sur Windows.
+55;55_normalisation_lf.png;16:53:02;Normalisation LF : DVC à jour ; différences Git locales restantes.
+56;56_branche_experimentale.png;16:53:37;Création de feature/test-mlops et passage à max_depth 4.
+57;57_push_branche_test.png;16:54:40;Commit c56df50 et publication de la branche expérimentale.
+58;58_verification_branche.png;16:55:13;Branche distante à jour ; modifications locales non incluses.
+59;59_formulaire_pr.png;16:56:27;Formulaire de Pull Request vers main, un seul fichier changé.
+60;60_cml_pr_checks.png;16:58:27;Rapport CML automatique et checks réussis sur la PR.
+61;61_pr_fusionnee.png;16:59:53;Pull Request 1 fusionnée avec rapport de métriques.
+62;62_workflow_final_main.png;17:05:26;Workflow post-fusion réussi en 2 min 48 s et nouvelles métriques.
+63;63_pull_ghcr.png;17:10:33;Téléchargement de l’image finale GHCR et empreinte de manifeste.
+64;64_modele_final_ghcr.png;17:10:55;Chargement réussi du modèle final max_depth 4 depuis GHCR.
