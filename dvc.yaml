@@ -1,0 +1,32 @@
+stages:
+  prepare:
+    cmd: python scripts/preprocess.py
+    deps:
+      - scripts/preprocess.py
+      - data/iris.csv
+    outs:
+      - data/iris_preprocessed.csv
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/iris_preprocessed.csv
+      - params.yaml
+    outs:
+      - models/random_forest.pkl
+    metrics:
+      - metrics/train_metrics.json:
+          cache: false
+      - metrics/feature_importances.json:
+          cache: false
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/random_forest.pkl
+      - data/iris_preprocessed.csv
+    metrics:
+      - metrics/eval_metrics.json:
+          cache: false
+      - metrics/class_metrics.json:
+          cache: false
