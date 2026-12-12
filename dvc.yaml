@@ -30,3 +30,16 @@ stages:
           cache: false
       - metrics/class_metrics.json:
           cache: false
+
+  deploy:
+    cmd: python scripts/deploy.py
+    deps:
+      - scripts/deploy.py
+      - models/random_forest.pkl
+      - metrics/eval_metrics.json
+    outs:
+      - models/production_model.pkl:
+          persist: true
+      - metrics/best_metrics.json:
+          cache: false
+          persist: true
